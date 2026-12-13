@@ -1,0 +1,6 @@
+# Minimum versions (not exact pins): the code only uses basic, stable APIs of these packages.
+# Imports found by scanning the source: flask, waitress, requests, qrcode (+ Pillow for PNG output).
+flask>=3.0
+waitress>=3.0
+requests>=2.31
+qrcode[pil]>=8.0

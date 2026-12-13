@@ -1,0 +1,21 @@
+AgentHub v1.2.1 - UPDATE ONLY (fixes the publish scan error: broken .venv Python)
+
+What was wrong: the publish script used the Python inside AgentHub's .venv without testing it. That .venv is broken on your PC
+(its base Python is missing), so the scan never ran, and the crash was wrongly reported as "BLOCKED".
+
+1. Close any AgentHub / publish windows.
+2. Unzip THIS zip directly into D:\Tools\AgentHub and choose "Replace the files". Only these 8 files change:
+     install.ps1                 -> D:\Tools\AgentHub\install.ps1
+     setup.bat                   -> D:\Tools\AgentHub\setup.bat
+     START_AgentHub.bat          -> D:\Tools\AgentHub\START_AgentHub.bat
+     pyproject.toml              -> D:\Tools\AgentHub\pyproject.toml
+     core\version.py             -> D:\Tools\AgentHub\core\version.py
+     tools\common.ps1            -> D:\Tools\AgentHub\tools\common.ps1
+     tools\check_secrets.py      -> D:\Tools\AgentHub\tools\check_secrets.py
+     docs\UPDATES.md             -> D:\Tools\AgentHub\docs\UPDATES.md
+   Your data folder, accounts, projects and the .git folder from the first attempt are not touched.
+3. Double-click START_AgentHub.bat ONCE. It detects the broken .venv, deletes it and rebuilds it (a few minutes: it downloads
+   Python 3.12 and the packages into the AgentHub folder). Close AgentHub when it opens.
+4. Double-click PUBLISH-TO-GITHUB.bat again. It continues safely (the repository from the first try is reused).
+   The scan now says which Python it uses. It prints RESULT: PASSED, RESULT: BLOCKED or RESULT: CRASHED.
+   If it prints BLOCKED you get the exact file and line. If it prints CRASHED, paste the error report into the chat.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentHub</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="shortcut icon" href="/static/logo.ico">
+<link rel="apple-touch-icon" href="/static/logo.png">
+<meta name="theme-color" content="#0f0c29">
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><img class="logo-img" src="/static/logo.svg" alt="AgentHub logo"><b>AgentHub</b> <small id="ver" class="dim"></small></div>
+    <button id="btnNew" class="btn grad" title="Create a new tool project (Ctrl+N)">&#10133; New project</button>
+    <input id="search" placeholder="&#128269; Search projects (Ctrl+K)" title="Filter the project list">
+    <div id="plist"></div>
+    <div class="sidefoot">
+      <button class="btn ghost" id="btnKnow" title="Your saved requirements, preferences and tool structures. Every project follows them.">&#128218; Requirements</button>
+    </div>
+  </aside>
+  <main id="main">
+    <header id="top">
+      <button id="btnMenu" class="icon only-mobile" title="Projects">&#9776;</button>
+      <div id="title" class="ttl">Pick or create a project</div>
+      <div id="accounts" title="Your AI accounts. Green = ready, orange = waiting for limit reset, grey = off."></div>
+      <button id="btnLog" class="icon" title="Show/hide the live log (Ctrl+L)">&#128221;</button>
+      <button id="btnSet" class="icon" title="Settings (Ctrl+,)">&#9881;&#65039;</button>
+    </header>
+    <section id="chat"><div class="empty">
+      <img class="big-logo" src="/static/logo.svg" alt=""><h2>Describe the tool you want</h2>
+      <p>Create a project, describe it once, and AgentHub builds it in your tools folder, runs it, tests it and fixes bugs.<br>Later, open the same project and just describe the problem.</p></div></section>
+    <div id="statusbar"></div>
+    <footer id="composer">
+      <div class="row">
+        <textarea id="msg" rows="2" placeholder="Describe the tool or the problem...  (Enter = send, Shift+Enter = new line, drop files here)" title="Enter sends. Shift+Enter adds a new line. Right-click to paste."></textarea>
+        <div class="col">
+          <button id="btnSend" class="btn grad" title="Send (Enter)">&#10148; Send</button>
+          <button id="btnStop" class="btn red" title="Stop the agent right now (Esc)">&#9632; Stop</button>
+        </div>
+      </div>
+      <div class="row small">
+        <label title="When ALL accounts run out of free messages, wait for the reset and continue automatically until the project is done."><input type="checkbox" id="auto"> &#128260; Auto-run after limit reset</label>
+        <button class="btn ghost sm" id="btnResume" title="Continue the job from where it stopped">&#9654; Resume</button>
+        <button class="btn ghost sm" id="btnFolder" title="Open the project folder in Explorer">&#128194; Open folder</button>
+        <button class="btn ghost sm" id="btnFiles" title="Show the files of this project">&#128196; Files</button>
+        <button class="btn ghost sm" id="btnDel" title="Remove from AgentHub (files on disk are NOT deleted)">&#128465; Remove</button>
+      </div>
+    </footer>
+    <section id="logwrap"><div class="loghead">&#128221; Live log <span class="dim">(also saved in the logs folder)</span></div><pre id="log"></pre></section>
+  </main>
+</div>
+<div id="drop">&#128229; Drop files to add them to the project</div>
+<div id="modal" class="hidden"><div class="card" id="card"></div></div>
+<script src="/static/app.js"></script>
+</body></html>
